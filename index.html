@@ -1,60 +1,20 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#081522">
-<meta name="description" content="ELAGLE RUSH V2.0 — Alpine 3D eagle flight racing game">
-<title>ELAGLE RUSH V2.0 — SKY DOMINION</title>
-<link rel="stylesheet" href="./src/style.css">
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
-</head>
-<body>
-<div id="loading"><div class="load-title">ELAGLE <span>RUSH</span></div><div class="load-bar"><i></i></div><small>BUILDING YOUR SKY</small></div>
-<div id="game-ui">
-  <header class="brand"><b>ELAGLE <span>RUSH</span></b><small>V2.0 · SKY DOMINION</small></header>
-  <section class="telemetry">
-    <div><small>SPEED</small><b id="speed">0</b><small>KM/H</small></div>
-    <div><small>POSITION</small><b id="position">1/6</b></div>
-    <div><small>ALTITUDE</small><b id="altitude">120</b><small>M</small></div>
-  </section>
-  <div class="race-progress"><small>ALPINE CIRCUIT</small><div><i id="progress"></i></div></div>
-  <nav class="top-actions"><button id="camera">CAM: CHASE</button><button id="pause">Ⅱ PAUSE</button></nav>
-  <div id="message" class="message"></div>
-  <div id="crosshair">＋</div>
-  <div id="touch-controls">
-    <div id="stick"><div id="stick-knob"></div></div>
-    <div class="action-buttons">
-      <button data-action="flap">WING<br>FLAP</button>
-      <button data-action="dive">DIVE<br>BOOST</button>
-      <button data-action="glide">GLIDE</button>
-      <button data-action="brake">BRAKE</button>
-    </div>
-  </div>
-  <div class="hint">WASD / ARROWS · SPACE FLAP · SHIFT DIVE · G GLIDE · B BRAKE · C CAMERA · M SOUND · P PAUSE</div>
-</div>
-<div id="menu" class="overlay">
-  <div class="panel">
-    <div class="eyebrow">ALPINE FLIGHT SERIES</div>
-    <h1>ELAGLE <span>RUSH</span></h1>
-    <h2>SKY DOMINION · VERSION 2.0</h2>
-    <p>Take flight above the Alps. Read the wind, carve through mountain gates, and race five AI eagles across a living 3D landscape.</p>
-    <label>GRAPHICS
-      <select id="quality"><option value="ultra">ULTRA</option><option value="high">HIGH</option><option value="performance">PERFORMANCE</option></select>
-    </label>
-    <label>CAMERA
-      <select id="camera-mode"><option value="chase">THIRD-PERSON CHASE</option><option value="first">FIRST-PERSON</option></select>
-    </label>
-    <label>RACE LENGTH
-      <select id="race-length"><option value="short">SPRINT · 60 SECONDS</option><option value="long">ALPINE CIRCUIT · 100 SECONDS</option></select>
-    </label>
-    <button id="start" class="primary">START FLIGHT</button>
-    <small class="note">3D WebGL prototype · Single player + 5 AI rivals · Requires a modern browser and internet for Three.js CDN.</small>
-  </div>
-</div>
-<div id="pause-menu" class="overlay hidden"><div class="panel"><h1>FLIGHT <span>PAUSED</span></h1><button id="resume" class="primary">RESUME</button><button id="restart">RESTART RACE</button><button id="main-menu">MAIN MENU</button></div></div>
-<div id="finish-menu" class="overlay hidden"><div class="panel"><h1>RACE <span>COMPLETE</span></h1><p id="finish-result"></p><button id="race-again" class="primary">RACE AGAIN</button><button id="finish-home">MAIN MENU</button></div></div>
-<script type="module" src="./src/main.js"></script>
-</body></html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#071522"><title>ELAGLE RUSH — SKY DOMINION Cinematic</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8caebc;color:white;font-family:Inter,system-ui,Arial;touch-action:none}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 10px #001} .brand{position:absolute;left:18px;top:14px}.brand b{font-size:20px;letter-spacing:.16em}.brand small{display:block;font-size:9px;letter-spacing:.2em;color:#d8eaf0}
+.stats{position:absolute;right:14px;top:14px;display:flex;gap:7px}.pill{background:#061725aa;border:1px solid #d8f1ff55;border-radius:12px;padding:7px 10px;text-align:center;min-width:68px;backdrop-filter:blur(8px)}.pill span{display:block;font-size:9px;color:#b9d4df}.pill strong{font-size:17px}#progressWrap{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:min(30vw,300px);text-align:center;font-size:10px;letter-spacing:.15em}.track{height:5px;background:#ffffff55;margin-top:7px;border-radius:8px;overflow:hidden}#progress{height:100%;width:0;background:linear-gradient(90deg,#62e6f4,#ffe1a0)}
+#centerMsg{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:clamp(34px,8vw,80px);font-weight:900;opacity:0;transition:opacity .2s}
+.topBtns{position:absolute;left:18px;top:76px;display:flex;gap:8px;pointer-events:auto}.topBtns button,.menuBtn{background:#061725bb;color:white;border:1px solid #c9edff66;border-radius:10px;padding:8px 11px;font-weight:700;font-size:10px}
+#hint{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.08em;color:#e6f6fb;white-space:nowrap}
+#controls{position:fixed;inset:0;pointer-events:none}#stick{position:absolute;left:18px;bottom:22px;width:118px;height:118px;border:1px solid #e2f7ff77;border-radius:50%;background:#06172555;pointer-events:auto;backdrop-filter:blur(5px)}#knob{position:absolute;left:34px;top:34px;width:48px;height:48px;border-radius:50%;background:#c8f2ff66;border:1px solid #eaffff}
+.actions{position:absolute;right:16px;bottom:20px;display:grid;grid-template-columns:repeat(2,68px);gap:8px;pointer-events:auto}.ctrl{height:60px;border-radius:15px;background:#061725cc;color:white;border:1px solid #d5f2ff88;font-size:10px;font-weight:800;touch-action:none}.ctrl.active{background:#3b9dbd}
+#menu{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(120deg,#071725dd,#0a1d2bcc);backdrop-filter:blur(9px)}.card{width:min(520px,100%);max-height:92vh;overflow:auto;padding:25px;border-radius:24px;border:1px solid #c7efff66;background:linear-gradient(145deg,#163348f2,#071522f5);box-shadow:0 24px 100px #0009}.logo{font-size:clamp(28px,6vw,43px);font-weight:1000;letter-spacing:.06em}.logo em{font-style:normal;color:#ffdc8b}.sub{font-size:10px;letter-spacing:.2em;color:#b5d5e1;margin:8px 0 20px}.desc{font-size:13px;line-height:1.6;color:#dcebf0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0;font-size:12px}select{max-width:58%;padding:9px;background:#071a29;color:white;border:1px solid #8ecfe355;border-radius:9px}.primary,.secondary{width:100%;padding:14px;border-radius:12px;font-weight:900;letter-spacing:.12em;margin-top:9px}.primary{border:0;background:linear-gradient(100deg,#5dd4e4,#e5c477);color:#071522}.secondary{background:#ffffff0b;border:1px solid #a8eaff66;color:white}#finish{display:none}
+@media(max-width:600px){.stats{top:65px;right:8px}.pill{min-width:56px;padding:6px}.pill strong{font-size:14px}#progressWrap{top:17px;width:35vw}.brand{left:10px}.brand b{font-size:15px}.topBtns{top:62px;left:10px}#stick{width:106px;height:106px;left:12px;bottom:16px}#knob{left:29px;top:29px}.actions{right:10px;bottom:16px;grid-template-columns:repeat(2,62px)}.ctrl{height:55px}#hint{bottom:132px;font-size:8px}}
+</style></head><body>
+<div id="hud"><div class="brand"><b>ELAGLE RUSH</b><small>SKY DOMINION · CINEMATIC FLIGHT</small></div><div id="progressWrap">RACE PROGRESS<div class="track"><div id="progress"></div></div></div><div class="stats"><div class="pill"><span>SPEED</span><strong id="speed">0</strong><span>KM/H</span></div><div class="pill"><span>POSITION</span><strong id="position">1/6</strong></div><div class="pill"><span>ALTITUDE</span><strong id="alt">120</strong><span>M</span></div></div><div class="topBtns"><button id="camBtn">CAM: CHASE</button><button id="pauseBtn">Ⅱ PAUSE</button></div><div id="centerMsg">3</div><div id="hint">STICK: STEER · FLAP: WING POWER · DIVE: SPEED · GLIDE: SAVE ENERGY</div></div>
+<div id="controls"><div id="stick"><div id="knob"></div></div><div class="actions"><button class="ctrl" id="flap">WING<br>FLAP</button><button class="ctrl" id="dive">DIVE<br>BOOST</button><button class="ctrl" id="glide">GLIDE</button><button class="ctrl" id="brake">BRAKE</button></div></div>
+<div id="menu"><div class="card" id="startCard"><div class="logo">ELAGLE <em>RUSH</em></div><div class="sub">SKY DOMINION · CINEMATIC 3D FLIGHT RACING</div><p class="desc">Terbang melintasi Pegunungan Alpen dengan elang hybrid berkepala putih, bulu berlapis, sayap artikulasi, dan animasi kepakan 3D. Kalahkan lima rival dan lewati gerbang balapan.</p><div class="row"><span>GRAPHICS QUALITY</span><select id="quality"><option value="cinematic">Cinematic</option><option value="high">High</option><option value="low">Performance</option></select></div><div class="row"><span>FLIGHT CAMERA</span><select id="camera"><option value="chase">Third-person chase</option><option value="first">First-person eagle POV</option></select></div><div class="row"><span>RACE LENGTH</span><select id="length"><option value="short">Sprint</option><option value="long">Alpine circuit</option></select></div><button class="primary" id="start">START FLIGHT</button><p class="desc" style="font-size:10px;color:#91b4c5">Keyboard: WASD / arrows · Space flap · Shift dive · G glide · B brake · C camera · P pause.</p></div>
+<div class="card" id="pauseCard" style="display:none"><div class="logo">FLIGHT <em>PAUSED</em></div><p class="desc">Atur strategi, lalu lanjutkan balapan.</p><button class="primary" id="resume">RESUME RACE</button><button class="secondary" id="restart">RESTART</button><button class="secondary" id="backMenu">MAIN MENU</button></div>
+<div class="card" id="finish"><div class="logo">RACE <em>COMPLETE</em></div><p class="desc" id="resultText"></p><button class="primary" id="again">RACE AGAIN</button><button class="secondary" id="finishMenu">MAIN MENU</button></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><script type="module" src="./js/main.js"></script></body></html>
