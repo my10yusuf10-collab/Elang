@@ -1,107 +1,91 @@
-# 🦅 ELAGLE RUSH: SKY DOMINION
+# 🦅 ELAGLE RUSH V2.0 — SKY DOMINION
 
-**A browser-based eagle flight racing prototype** built with HTML, CSS, and vanilla JavaScript. No build tools, external libraries, or API keys are required.
+A 3D browser eagle-racing prototype set in a procedural Alpine mountain environment.
 
-> Current implementation: a lightweight 2D canvas game with pseudo-3D perspective, atmospheric scenery, AI rivals, checkpoints, and mobile-friendly controls. It is **not** yet a full 3D/WebGL or Unreal Engine game.
+## What this is
+This version uses **Three.js and WebGL** for a real 3D scene: 3D eagle meshes, articulated wings, procedural Alpine peaks, low-poly pine forests, cloud volumes, lighting, shadows, race gates, AI opponents, and chase / first-person camera modes.
 
-## Play
+It is a playable **3D prototype**, not yet a AAA production game. Eagle models and landscape are procedurally assembled from geometry; no licensed third-party 3D model packs are included. Wingtip vortices and high-fidelity CFD are future work, not implemented as scientifically accurate simulations.
 
-- Open `index.html` in a modern browser, or
-- Publish this repository with **GitHub Pages** and open the Pages URL on Android or desktop.
+## Included asset pack
+- Nine 2048×2048 PBR texture sets: alpine rock, alpine snow, alpine grass, eagle feather, glacier ice, pine bark, alpine cloud, eagle wing detail, and high-altitude sky.\n- 4096×2048 Alpine sky panorama, eagle flight sprite atlas, color-grading LUT, and wind-particle sprite.
+- Each set includes base color, normal, and roughness maps.
+- Original generated WAV audio: looping alpine wind ambience, wing flap, checkpoint chime, dive boost, high-altitude wind, mountain ambience, and race countdown tones.
+- Texture maps are loaded by the Three.js environment material setup; audio cues are loaded by the race UI.
 
 ## Features
+- True 3D WebGL scene powered by Three.js 0.160.0.
+- Procedural eagle character with articulated wings and feather-like geometry.
+- Alpine peaks, snow caps, pine forest, layered clouds, atmospheric fog and directional sunlight.
+- Single-player race against five AI eagle rivals.
+- Checkpoint gates, speed / energy reward, race progress and position.
+- Chase and first-person camera modes.
+- Touch joystick and mobile action buttons.
+- Keyboard controls.
+- Ultra / High / Performance graphics selection.
+- Responsive UI for Android browsers and desktop browsers.\n- PBR terrain and snow texture maps, plus original sound effects and wind ambience.\n- Sound on/off control (M on keyboard).
 
-- Race against five AI eagle rivals (six racers total).
-- Third-person chase camera and first-person-style view toggle.
-- Touch joystick and action buttons for mobile.
-- Keyboard controls for desktop.
-- Flap, glide, dive boost, and brake flight actions.
-- Checkpoints that reward accurate flying with speed and energy boosts.
-- Race progress, speed, altitude, and position HUD.
-- Ultra, High, and Performance graphics presets.
-- Sprint and longer circuit race lengths.
-- Responsive layout for phone and desktop.
-- Basic offline caching through a service worker after the first successful visit on a supported HTTPS host.
+## Run
+The project uses a CDN import map for Three.js, so internet access is required on first load.
 
-## Controls
-
-| Action | Android / Touch | Keyboard |
-|---|---|---|
-| Steer left/right | Drag the left joystick horizontally | `A` / `D` or `←` / `→` |
-| Climb / descend | Drag the joystick vertically | `W` / `S` or `↑` / `↓` |
-| Flap | `WING FLAP` button | `Space` |
-| Dive boost | `DIVE BOOST` button | `Shift` |
-| Glide | `GLIDE` button | `G` |
-| Brake | `BRAKE` button | `B` |
-| Switch camera | `CAM` button | `C` |
-| Pause / resume | `Ⅱ PAUSE` button | `P` |
-
-Tip: flap to gain speed, use glide to recover energy, and line up with the glowing checkpoint rings.
-
-## Run locally
-
-### Simplest option
-Double-click `index.html` and open it in a modern browser.
-
-### Local web server (recommended)
-If Python is installed, run this from the repository folder:
-
+### Local server
 ```bash
 python -m http.server 8000
 ```
+Open `http://localhost:8000`.
 
-Then visit `http://localhost:8000`.
+Opening `index.html` directly with `file://` may fail because browser ES modules require a local web server.
 
-## Publish to GitHub Pages
+## Controls
+| Action | Touch | Keyboard |
+|---|---|---|
+| Steer | Left joystick | WASD / arrow keys |
+| Flap | WING FLAP | Space |
+| Dive boost | DIVE BOOST | Shift |
+| Glide | GLIDE | G |
+| Brake | BRAKE | B |
+| Switch camera | CAM button | C |
+| Pause | PAUSE button | P |
 
-1. Create a new repository on GitHub, for example `elagle-rush-sky-dominion`.
-2. Extract this ZIP on your device.
-3. Upload **all files and folders inside** `ELAGLE-RUSH-SKY-DOMINION` to the repository root. Keep the `.github/workflows/pages.yml` folder; it is needed for automatic deployment.
-4. Commit the files to the `main` branch.
-5. Open **Settings → Pages**.
-6. Under **Build and deployment → Source**, select **GitHub Actions**.
-7. The included workflow will deploy the site after a push. Check the **Actions** tab for deployment status, then open the URL shown in the Pages settings.
+## GitHub Pages
+1. Create a public repository, e.g. `elagle-rush-v2`.
+2. Upload all files and folders from this project to the repository root.
+3. Commit to branch `main`.
+4. Open **Settings → Pages → Build and deployment**.
+5. Choose **GitHub Actions** as the source.
+6. The workflow in `.github/workflows/pages.yml` deploys the static site.
+7. Open the published Pages URL. Wait for the CDN library to load.
 
-If you use Git from a computer, you can instead clone the empty repository, copy these project files into it, then run `git add .`, `git commit -m "Add ELAGLE RUSH game"`, and `git push`.
-
-## Project structure
-
+## Project tree
 ```text
-ELAGLE-RUSH-SKY-DOMINION/
-├── index.html                 # Complete playable game (HTML, CSS, JS)
-├── manifest.webmanifest       # Basic installable web-app metadata
-├── sw.js                      # Offline cache for the app shell
-├── assets/
-│   └── icon.svg               # App / browser icon
-├── .github/
-│   └── workflows/
-│       └── pages.yml          # GitHub Pages deployment workflow
+ELAGLE-RUSH-V2/
+├── index.html
+├── README.md
+├── LICENSE
 ├── .gitignore
-├── LICENSE                    # MIT License
-└── README.md                  # This documentation
+├── src/
+│   ├── main.js
+│   ├── eagle.js
+│   ├── world.js
+│   └── style.css
+├── assets/
+│   └── textures/        # Reserved for authored texture maps
+└── .github/
+    └── workflows/
+        └── pages.yml
 ```
 
-## Graphics and performance
-
-- **Ultra:** adds more atmospheric rays, feather strokes, and particle effects.
-- **High:** uses a reduced visual-effects workload.
-- **Performance:** reduces decorative particles and feather detail for lower-end devices.
-
-Actual frame rate depends on the browser, device GPU, screen resolution, and thermal conditions. This prototype uses Canvas 2D and does not provide true 3D geometry, skeletal feather simulation, or physically accurate computational fluid dynamics.
+## About the 50 MB target
+The project is intentionally not padded with dummy data. This source package is smaller because the 3D geometry is generated procedurally and Three.js is loaded from a CDN. A meaningful ~50 MB build should add genuine optimized GLB eagle / environment models, PBR texture sets, sound effects, music, and optionally bundle the Three.js runtime locally. The download ZIP size is not the same as the final browser memory footprint.
 
 ## Roadmap
-
-- [ ] True 3D scene using WebGL / Three.js or Babylon.js.
-- [ ] Rigged eagle model with articulated wings and feather meshes.
-- [ ] More accurate aerodynamic flight model and wind / thermal volumes.
-- [ ] Multiple tracks, race modes, and unlockable eagle skins.
-- [ ] Audio, settings persistence, and accessibility options.
-- [ ] Performance profiling on a range of Android devices.
-
-## Contributing
-
-Issues and pull requests are welcome. Please include your browser, device, reproduction steps, and screenshots or console errors when reporting a bug.
+- [ ] Replace procedural eagle with a professionally rigged GLB model.
+- [ ] Add physically-based feather material and feather deformation.
+- [ ] Add wind volumes, thermal updrafts and wingtip vortex particle trails.
+- [ ] Add real sound design and music.
+- [ ] Add multiple Alpine race routes and weather states.
+- [ ] Add persistent settings and accessibility options.
+- [ ] Profile and optimize on target Android phones.
 
 ## License
-
-Released under the MIT License. See [LICENSE](LICENSE).
+MIT. See `LICENSE`.

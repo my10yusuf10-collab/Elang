@@ -1,0 +1,166 @@
+{
+  "project": "ELAGLE RUSH V2.0 expanded 8MB milestone",
+  "asset_count": 40,
+  "assets": [
+    {
+      "file": "assets/audio/alpine_wind_loop.wav",
+      "bytes": 1411244
+    },
+    {
+      "file": "assets/audio/checkpoint.wav",
+      "bytes": 141164
+    },
+    {
+      "file": "assets/audio/countdown_1.wav",
+      "bytes": 38852
+    },
+    {
+      "file": "assets/audio/countdown_2.wav",
+      "bytes": 38852
+    },
+    {
+      "file": "assets/audio/countdown_3.wav",
+      "bytes": 38852
+    },
+    {
+      "file": "assets/audio/dive_boost.wav",
+      "bytes": 114704
+    },
+    {
+      "file": "assets/audio/high_altitude_wind.wav",
+      "bytes": 882044
+    },
+    {
+      "file": "assets/audio/mountain_ambience.wav",
+      "bytes": 882044
+    },
+    {
+      "file": "assets/audio/wing_flap.wav",
+      "bytes": 84716
+    },
+    {
+      "file": "assets/textures/alpine_cloud_basecolor.jpg",
+      "bytes": 206216
+    },
+    {
+      "file": "assets/textures/alpine_cloud_normal.jpg",
+      "bytes": 495420
+    },
+    {
+      "file": "assets/textures/alpine_cloud_roughness.jpg",
+      "bytes": 219324
+    },
+    {
+      "file": "assets/textures/alpine_color_lut.png",
+      "bytes": 148
+    },
+    {
+      "file": "assets/textures/alpine_grass_basecolor.jpg",
+      "bytes": 145740
+    },
+    {
+      "file": "assets/textures/alpine_grass_normal.jpg",
+      "bytes": 269062
+    },
+    {
+      "file": "assets/textures/alpine_grass_roughness.jpg",
+      "bytes": 120823
+    },
+    {
+      "file": "assets/textures/alpine_rock_basecolor.jpg",
+      "bytes": 152453
+    },
+    {
+      "file": "assets/textures/alpine_rock_normal.jpg",
+      "bytes": 259786
+    },
+    {
+      "file": "assets/textures/alpine_rock_roughness.jpg",
+      "bytes": 121382
+    },
+    {
+      "file": "assets/textures/alpine_sky_panorama.jpg",
+      "bytes": 473125
+    },
+    {
+      "file": "assets/textures/alpine_snow_basecolor.jpg",
+      "bytes": 94216
+    },
+    {
+      "file": "assets/textures/alpine_snow_normal.jpg",
+      "bytes": 105654
+    },
+    {
+      "file": "assets/textures/alpine_snow_roughness.jpg",
+      "bytes": 121220
+    },
+    {
+      "file": "assets/textures/eagle_feather_basecolor.jpg",
+      "bytes": 124181
+    },
+    {
+      "file": "assets/textures/eagle_feather_normal.jpg",
+      "bytes": 194465
+    },
+    {
+      "file": "assets/textures/eagle_feather_roughness.jpg",
+      "bytes": 120990
+    },
+    {
+      "file": "assets/textures/eagle_flight_atlas.png",
+      "bytes": 11541
+    },
+    {
+      "file": "assets/textures/eagle_wing_detail_basecolor.jpg",
+      "bytes": 198889
+    },
+    {
+      "file": "assets/textures/eagle_wing_detail_normal.jpg",
+      "bytes": 507484
+    },
+    {
+      "file": "assets/textures/eagle_wing_detail_roughness.jpg",
+      "bytes": 218703
+    },
+    {
+      "file": "assets/textures/glacier_ice_basecolor.jpg",
+      "bytes": 239850
+    },
+    {
+      "file": "assets/textures/glacier_ice_normal.jpg",
+      "bytes": 360043
+    },
+    {
+      "file": "assets/textures/glacier_ice_roughness.jpg",
+      "bytes": 218649
+    },
+    {
+      "file": "assets/textures/high_altitude_sky_basecolor.jpg",
+      "bytes": 225444
+    },
+    {
+      "file": "assets/textures/high_altitude_sky_normal.jpg",
+      "bytes": 422848
+    },
+    {
+      "file": "assets/textures/high_altitude_sky_roughness.jpg",
+      "bytes": 218956
+    },
+    {
+      "file": "assets/textures/pine_bark_basecolor.jpg",
+      "bytes": 206952
+    },
+    {
+      "file": "assets/textures/pine_bark_normal.jpg",
+      "bytes": 612768
+    },
+    {
+      "file": "assets/textures/pine_bark_roughness.jpg",
+      "bytes": 219359
+    },
+    {
+      "file": "assets/textures/wind_particle.png",
+      "bytes": 9104
+    }
+  ]
+}

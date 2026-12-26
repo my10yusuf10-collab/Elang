@@ -1,217 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#081522">
-<meta name="description" content="ELAGLE RUSH: SKY DOMINION — an arcade eagle flight racing game.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-
-<title>ELAGLE RUSH: SKY DOMINION</title>
-<style>
-:root{--cyan:#8cecff;--gold:#ffd36e;--panel:rgba(5,17,29,.72)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071523;color:#fff;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;touch-action:none}
-canvas{display:block;width:100vw;height:100vh}
-#hud{position:fixed;inset:0;pointer-events:none}
-.brand{position:absolute;left:18px;top:15px;text-shadow:0 2px 15px #001}
-.brand b{font-size:clamp(14px,2vw,21px);letter-spacing:.16em;color:#fff}.brand small{display:block;color:#b9d8e5;font-size:10px;letter-spacing:.25em;margin-top:3px}
-.stats{position:absolute;right:16px;top:14px;display:flex;gap:8px}
-.pill{background:var(--panel);border:1px solid #a5d7e755;border-radius:12px;padding:8px 11px;backdrop-filter:blur(10px);min-width:75px;text-align:center}
-.pill span{display:block;color:#a8c6d5;font-size:9px;letter-spacing:.12em}.pill strong{font-size:18px;font-variant-numeric:tabular-nums}
-#progressWrap{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:min(34vw,330px);text-align:center}
-#progressWrap small{font-size:10px;letter-spacing:.16em;color:#d8eef6}
-.track{height:5px;border-radius:9px;background:#ffffff40;margin-top:7px;overflow:hidden}
-#progress{height:100%;width:0;background:linear-gradient(90deg,#5be3f5,#ffe08b);box-shadow:0 0 12px #80edff}
-#centerMsg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(30px,7vw,76px);letter-spacing:.12em;color:#fff;text-shadow:0 5px 30px #001;opacity:0;transition:opacity .2s;text-align:center}
-#centerMsg small{display:block;font-size:12px;letter-spacing:.22em;color:#d8efff}
-#hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#e5f6ffb9;font-size:11px;letter-spacing:.08em;text-align:center;text-shadow:0 2px 6px #001;white-space:nowrap}
-#controls{position:fixed;inset:0;pointer-events:none}
-#stick{position:absolute;left:22px;bottom:28px;width:124px;height:124px;border-radius:50%;border:1px solid #d8f4ff66;background:#061a2b55;pointer-events:auto;touch-action:none;backdrop-filter:blur(4px)}
-#knob{position:absolute;left:37px;top:37px;width:48px;height:48px;border-radius:50%;background:#bcefff55;border:1px solid #dffaffaa;box-shadow:0 0 20px #6bdcff44}
-.actions{position:absolute;right:18px;bottom:25px;display:grid;grid-template-columns:repeat(2,72px);gap:10px;pointer-events:auto}
-.ctrl{width:72px;height:65px;border-radius:17px;border:1px solid #c8edff77;background:#071b2bc9;color:#fff;font-weight:800;font-size:11px;letter-spacing:.06em;backdrop-filter:blur(8px);touch-action:none}
-.ctrl:active,.ctrl.active{background:#3ba7c9bb;transform:scale(.96)}
-.topBtns{position:absolute;left:18px;top:82px;display:flex;gap:7px;pointer-events:auto}
-.topBtns button,.menuBtn{border:1px solid #b9e8ff66;background:var(--panel);color:#fff;border-radius:10px;padding:8px 11px;font-size:10px;font-weight:700;letter-spacing:.08em;backdrop-filter:blur(10px)}
-#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#061321dd,#071827bb);backdrop-filter:blur(8px);z-index:5;padding:18px}
-.card{width:min(520px,100%);max-height:92vh;overflow:auto;border:1px solid #a8eaff55;border-radius:24px;background:linear-gradient(145deg,#102b3eeF,#071522f5);padding:25px;box-shadow:0 25px 100px #000a}
-.logo{font-size:clamp(26px,6vw,42px);font-weight:1000;letter-spacing:.07em;line-height:1;color:#fff}.logo em{font-style:normal;color:var(--gold)}
-.sub{color:#a9c8d8;letter-spacing:.22em;font-size:10px;margin:9px 0 20px}
-.desc{font-size:13px;line-height:1.6;color:#d6e8f1}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:13px 0;color:#d5eaf3;font-size:12px}
-select{background:#071a29;color:#fff;border:1px solid #8ecfe355;border-radius:9px;padding:9px;max-width:58%}
-.primary{width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(100deg,#40c7df,#e5c477);color:#071522;font-weight:1000;letter-spacing:.15em;font-size:14px;margin-top:12px}
-.secondary{width:100%;padding:11px;border:1px solid #a8eaff66;border-radius:12px;background:#ffffff0b;color:#eafaff;font-weight:700;margin-top:8px}
-#finish{display:none}
-@media(max-width:600px){.stats{top:70px;right:10px}.pill{min-width:62px;padding:6px}.pill strong{font-size:15px}#progressWrap{top:19px;width:36vw}.topBtns{top:67px;left:10px}.brand{left:12px;top:12px}#stick{width:112px;height:112px;left:14px;bottom:18px}#knob{left:32px;top:32px}.actions{right:12px;bottom:18px;grid-template-columns:repeat(2,66px);gap:8px}.ctrl{width:66px;height:59px}#hint{bottom:140px;font-size:9px}}
-</style>
+<meta name="description" content="ELAGLE RUSH V2.0 — Alpine 3D eagle flight racing game">
+<title>ELAGLE RUSH V2.0 — SKY DOMINION</title>
+<link rel="stylesheet" href="./src/style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 </head>
 <body>
-<canvas id="game"></canvas>
-<div id="hud">
- <div class="brand"><b>ELAGLE RUSH</b><small>SKY DOMINION · ALPINE FLIGHT SERIES</small></div>
- <div id="progressWrap"><small>RACE PROGRESS</small><div class="track"><div id="progress"></div></div></div>
- <div class="stats">
-  <div class="pill"><span>SPEED</span><strong id="speed">0</strong><span>KM/H</span></div>
-  <div class="pill"><span>POSITION</span><strong id="position">1/6</strong></div>
-  <div class="pill"><span>ALTITUDE</span><strong id="alt">120</strong><span>M</span></div>
- </div>
- <div class="topBtns"><button id="camBtn">CAM: CHASE</button><button id="pauseBtn">Ⅱ PAUSE</button></div>
- <div id="centerMsg">3<small>GET READY TO FLY</small></div>
- <div id="hint">STICK: STEER · FLAP: GAIN SPEED · DIVE: ACCELERATE · GLIDE: CONSERVE ENERGY</div>
+<div id="loading"><div class="load-title">ELAGLE <span>RUSH</span></div><div class="load-bar"><i></i></div><small>BUILDING YOUR SKY</small></div>
+<div id="game-ui">
+  <header class="brand"><b>ELAGLE <span>RUSH</span></b><small>V2.0 · SKY DOMINION</small></header>
+  <section class="telemetry">
+    <div><small>SPEED</small><b id="speed">0</b><small>KM/H</small></div>
+    <div><small>POSITION</small><b id="position">1/6</b></div>
+    <div><small>ALTITUDE</small><b id="altitude">120</b><small>M</small></div>
+  </section>
+  <div class="race-progress"><small>ALPINE CIRCUIT</small><div><i id="progress"></i></div></div>
+  <nav class="top-actions"><button id="camera">CAM: CHASE</button><button id="pause">Ⅱ PAUSE</button></nav>
+  <div id="message" class="message"></div>
+  <div id="crosshair">＋</div>
+  <div id="touch-controls">
+    <div id="stick"><div id="stick-knob"></div></div>
+    <div class="action-buttons">
+      <button data-action="flap">WING<br>FLAP</button>
+      <button data-action="dive">DIVE<br>BOOST</button>
+      <button data-action="glide">GLIDE</button>
+      <button data-action="brake">BRAKE</button>
+    </div>
+  </div>
+  <div class="hint">WASD / ARROWS · SPACE FLAP · SHIFT DIVE · G GLIDE · B BRAKE · C CAMERA · M SOUND · P PAUSE</div>
 </div>
-<div id="controls">
- <div id="stick"><div id="knob"></div></div>
- <div class="actions">
-  <button class="ctrl" id="flap">WING<br>FLAP</button>
-  <button class="ctrl" id="dive">DIVE<br>BOOST</button>
-  <button class="ctrl" id="glide">GLIDE</button>
-  <button class="ctrl" id="brake">BRAKE</button>
- </div>
+<div id="menu" class="overlay">
+  <div class="panel">
+    <div class="eyebrow">ALPINE FLIGHT SERIES</div>
+    <h1>ELAGLE <span>RUSH</span></h1>
+    <h2>SKY DOMINION · VERSION 2.0</h2>
+    <p>Take flight above the Alps. Read the wind, carve through mountain gates, and race five AI eagles across a living 3D landscape.</p>
+    <label>GRAPHICS
+      <select id="quality"><option value="ultra">ULTRA</option><option value="high">HIGH</option><option value="performance">PERFORMANCE</option></select>
+    </label>
+    <label>CAMERA
+      <select id="camera-mode"><option value="chase">THIRD-PERSON CHASE</option><option value="first">FIRST-PERSON</option></select>
+    </label>
+    <label>RACE LENGTH
+      <select id="race-length"><option value="short">SPRINT · 60 SECONDS</option><option value="long">ALPINE CIRCUIT · 100 SECONDS</option></select>
+    </label>
+    <button id="start" class="primary">START FLIGHT</button>
+    <small class="note">3D WebGL prototype · Single player + 5 AI rivals · Requires a modern browser and internet for Three.js CDN.</small>
+  </div>
 </div>
-<div id="menu">
- <div class="card" id="startCard">
-  <div class="logo">ELAGLE <em>RUSH</em></div><div class="sub">SKY DOMINION · 3D FLIGHT RACING</div>
-  <p class="desc">Terbang melintasi Pegunungan Alpen, lewati gerbang balapan, manfaatkan arus termal, dan kalahkan lima elang rival. Game ini menggunakan simulasi penerbangan bergaya arcade dengan kontrol sentuh dan keyboard.</p>
-  <div class="row"><span>GRAPHICS QUALITY</span><select id="quality"><option value="ultra">Ultra · efek penuh</option><option value="high">High · seimbang</option><option value="low">Performance · FPS</option></select></div>
-  <div class="row"><span>FLIGHT CAMERA</span><select id="camera"><option value="chase">Third-person chase</option><option value="first">First-person eagle</option></select></div>
-  <div class="row"><span>RACE LENGTH</span><select id="length"><option value="short">Sprint · 60 detik</option><option value="long">Alpine circuit · 100 detik</option></select></div>
-  <button class="primary" id="start">START FLIGHT</button>
-  <p class="desc" style="font-size:10px;color:#91b4c5;margin-bottom:0">Kontrol: WASD / tombol panah · Space = flap · Shift = dive · C = ganti kamera · P = pause</p>
- </div>
- <div class="card" id="pauseCard" style="display:none">
-  <div class="logo">FLIGHT <em>PAUSED</em></div><p class="desc">Tarik napas, atur strategi, lalu lanjutkan balapan.</p>
-  <button class="primary" id="resume">RESUME RACE</button><button class="secondary" id="restart">RESTART</button><button class="secondary" id="backMenu">MAIN MENU</button>
- </div>
- <div class="card" id="finish">
-  <div class="logo">RACE <em>COMPLETE</em></div><p class="desc" id="resultText">Kamu menyelesaikan balapan.</p>
-  <button class="primary" id="again">RACE AGAIN</button><button class="secondary" id="finishMenu">MAIN MENU</button>
- </div>
-</div>
-<script>
-(()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
-function resize(){W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-addEventListener('resize',resize);resize();
-const $=id=>document.getElementById(id);
-let controls={flap:false,dive:false,glide:false,brake:false};
-let state='menu',quality='ultra',camera='chase',raceLength=60,elapsed=0,progress=0,player={x:0,y:0,v:42,energy:100,roll:0,pitch:0},bots=[],gates=[],particles=[],clouds=[],mountains=[],last=0,flap=false,dive=false,glide=false,brake=false,stick={x:0,y:0},distance=0,gateIndex=0,shake=0,finishPlace=1;
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a);
-function initWorld(){
- clouds=[];mountains=[];particles=[];gates=[];
- for(let i=0;i<26;i++)clouds.push({x:rand(-1.3,1.3),y:rand(-.2,.8),z:rand(.1,1),s:rand(.12,.45),p:rand(0,6.28)});
- for(let i=0;i<18;i++)mountains.push({x:i/18*1.5-.25,h:rand(.12,.38),w:rand(.07,.17),shade:rand(0,1)});
- for(let i=0;i<14;i++)gates.push({z:i*220+260,x:Math.sin(i*1.7)*.55,y:Math.cos(i*1.1)*.22,passed:false});
- bots=Array.from({length:5},(_,i)=>({x:rand(-.75,.75),y:rand(-.2,.2),v:rand(37,45),p:rand(0,8),color:['#bd9b65','#b8c4cc','#7f9d85','#9e826c','#d1d1c7'][i],name:['EMBER','FALCON','STORM','SIERRA','NOVA'][i]}));
- player={x:0,y:0,v:40,energy:100,roll:0,pitch:0};elapsed=0;progress=0;distance=0;gateIndex=0;shake=0;
-}
-function startRace(){quality=$('quality').value;camera=$('camera').value;raceLength=$('length').value==='short'?60:100;initWorld();state='countdown';$('menu').style.display='none';$('centerMsg').style.opacity=1;let n=3;$('centerMsg').innerHTML='3<small>GET READY TO FLY</small>';let timer=setInterval(()=>{n--;if(n>0)$('centerMsg').innerHTML=n+'<small>GET READY TO FLY</small>';else{$('centerMsg').innerHTML='FLY!<small>OWN THE SKY</small>';setTimeout(()=>$('centerMsg').style.opacity=0,700);clearInterval(timer);state='race'}},800)}
-function togglePause(){if(state==='race'){state='pause';$('menu').style.display='flex';$('startCard').style.display='none';$('finish').style.display='none';$('pauseCard').style.display='block'}else if(state==='pause')resume()}
-function resume(){state='race';$('menu').style.display='none'}
-function showMenu(){state='menu';$('menu').style.display='flex';$('startCard').style.display='block';$('pauseCard').style.display='none';$('finish').style.display='none'}
-$('start').onclick=startRace;$('resume').onclick=resume;$('pauseBtn').onclick=togglePause;$('restart').onclick=startRace;$('backMenu').onclick=showMenu;$('again').onclick=startRace;$('finishMenu').onclick=showMenu;
-$('camBtn').onclick=()=>{camera=camera==='chase'?'first':'chase';$('camBtn').textContent='CAM: '+(camera==='chase'?'CHASE':'EAGLE POV')};
-$('camBtn').textContent='CAM: CHASE';
-function finishRace(){state='finish';finishPlace=1+bots.filter(b=>b.p>progress).length;$('menu').style.display='flex';$('startCard').style.display='none';$('pauseCard').style.display='none';$('finish').style.display='block';$('resultText').textContent='Posisi akhir: '+finishPlace+' dari 6 elang. Kecepatan puncak: '+Math.round(player.v*3.6)+' km/jam. '+(finishPlace===1?'Juara langit! Luar biasa!':'Terus berlatih untuk merebut podium berikutnya.')}
-function setButton(id,on){$(id).classList.toggle('active',on)}
-[['flap','flap'],['dive','dive'],['glide','glide'],['brake','brake']].forEach(([id,key])=>{let el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();controls[key]=true;setButton(id,true)});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>{controls[key]=false;setButton(id,false)}))});
-const stickEl=$('stick'),knob=$('knob');let stickOn=false;
-stickEl.addEventListener('pointerdown',e=>{stickOn=true;stickEl.setPointerCapture(e.pointerId);moveStick(e)});
-stickEl.addEventListener('pointermove',e=>{if(stickOn)moveStick(e)});
-function moveStick(e){let r=stickEl.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),m=42,l=Math.hypot(dx,dy);if(l>m){dx=dx/l*m;dy=dy/l*m}stick.x=dx/m;stick.y=dy/m;knob.style.transform=`translate(${dx}px,${dy}px)`}
-function endStick(){stickOn=false;stick.x=stick.y=0;knob.style.transform=''}
-stickEl.addEventListener('pointerup',endStick);stickEl.addEventListener('pointercancel',endStick);
-let keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' ')e.preventDefault();if(e.key.toLowerCase()==='c')$('camBtn').click();if(e.key.toLowerCase()==='p')togglePause()});
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function update(dt){
- if(state!=='race')return;elapsed+=dt;let steer=stick.x+(keys.a||keys.arrowleft?-1:0)+(keys.d||keys.arrowright?1:0),vertical=stick.y+(keys.w||keys.arrowup?-1:0)+(keys.s||keys.arrowdown?1:0);
- let isFlap=controls.flap||keys[' '],isDive=controls.dive||keys.shift,isGlide=controls.glide||keys.g,isBrake=controls.brake||keys.b;
- let lift=0;
- if(isFlap){player.v+=18*dt;player.energy-=13*dt;lift+=.34}
- else if(isGlide){player.v-=2.5*dt;player.energy=Math.min(100,player.energy+7*dt);lift+=.12}
- else{player.v-=3.2*dt;player.energy=Math.min(100,player.energy+3*dt)}
- if(isDive){player.v+=24*dt;player.y-=.45*dt;player.energy-=4*dt}
- if(isBrake)player.v-=16*dt;
- player.energy=clamp(player.energy,0,100);if(player.energy<=0)player.v-=7*dt;
- player.v=clamp(player.v,18,78);
- player.x=clamp(player.x+steer*1.15*dt,-1.05,1.05);
- player.y=clamp(player.y+(-vertical*.58+lift)*dt,-.55,.55);
- player.roll+=(clamp(steer,-1,1)*.9-player.roll)*Math.min(1,dt*4);
- player.pitch+=(clamp(-vertical,-1,1)*.5-player.pitch)*Math.min(1,dt*3);
- distance+=player.v*dt*2.2;progress=clamp(distance/(raceLength*62),0,1);
- bots.forEach((b,i)=>{b.p+=((b.v+(Math.sin(elapsed*.7+i)*2))*dt*2.2)/(raceLength*62);b.x+=Math.sin(elapsed*.5+i)*dt*.025});
- gates.forEach(g=>{if(!g.passed&&g.z<distance+30){g.passed=true;if(Math.abs(player.x-g.x)<.25&&Math.abs(player.y-g.y)<.22){player.v=Math.min(78,player.v+7);player.energy=Math.min(100,player.energy+12);shake=.15}else{player.v=Math.max(18,player.v-3)}}});
- if(quality!=='low'&&Math.random()<.7)particles.push({x:player.x+rand(-.4,.4),y:player.y+rand(-.3,.3),life:rand(.3,.8),z:rand(.1,1)});
- particles.forEach(p=>p.life-=dt);particles=particles.filter(p=>p.life>0);
- clouds.forEach(c=>{c.x-=player.x*.0008*dt;c.p+=dt*.1});
- shake=Math.max(0,shake-dt);if(progress>=1||elapsed>=raceLength)finishRace();
- $('speed').textContent=Math.round(player.v*3.6);$('position').textContent=(1+bots.filter(b=>b.p>progress).length)+'/6';$('alt').textContent=Math.round(120+player.y*170);$('progress').style.width=(progress*100)+'%';
-}
-function polygon(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
-function drawSky(t){
- let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#182d48');g.addColorStop(.42,'#66899a');g.addColorStop(.72,'#e0b995');g.addColorStop(1,'#d9d4c3');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- let sunX=W*.72,sunY=H*.28;let rg=ctx.createRadialGradient(sunX,sunY,2,sunX,sunY,H*.35);rg.addColorStop(0,'#fff8d9aa');rg.addColorStop(.25,'#ffe5b555');rg.addColorStop(1,'#ffe5b500');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
- if(quality==='ultra'){ctx.save();ctx.globalAlpha=.16;for(let i=0;i<7;i++){ctx.strokeStyle='#fff3d0';ctx.lineWidth=rand(1,3);ctx.beginPath();ctx.moveTo(sunX,sunY);ctx.lineTo(sunX+(i-3)*W*.18,H*.85);ctx.stroke()}ctx.restore()}
-}
-function drawMountains(t){
- let horizon=H*.61;
- for(let layer=0;layer<3;layer++){
- let base=horizon+layer*H*.075,shift=(t*(layer+1)*7)%W,pts=[[0,H]];
- for(let i=-2;i<12;i++){let x=i*W/9-shift% (W/9),h=(.12+((i*17+layer*13)%7+7)%7*.035)*H;pts.push([x,base-h],[x+W/18,base-h*.45])}
- pts.push([W,H]);let colors=['#718796','#465d70','#263d4c'];polygon(pts,colors[layer]);
- }
-}
-function drawClouds(t){
- clouds.forEach(c=>{let x=(c.x*W*.6+W*.5+Math.sin(c.p+t*.1)*25+W)%W,y=H*(.22+c.y*.42),s=c.s*W*.45;ctx.save();ctx.globalAlpha=quality==='low'?.16:.28;let gr=ctx.createRadialGradient(x,y,2,x,y,s);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#d9e7eb00');ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(x,y,s,s*.3,0,0,Math.PI*2);ctx.fill();ctx.restore()})
-}
-function drawGate(g){
- let z=g.z-distance;if(z<20||z>1100)return;let scale=clamp(850/z,.25,3),x=W/2+g.x*W*.35-player.x*W*.23,y=H*.49+g.y*H*.45-player.y*H*.3,r=scale*45;
- ctx.save();ctx.globalAlpha=clamp(1-z/1300,.12,1);ctx.strokeStyle='#ffe5a8';ctx.lineWidth=Math.max(2,scale*5);ctx.shadowColor='#ffc85e';ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(x,y,r,r*1.2,0,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#fff1c4';ctx.font=`bold ${Math.max(8,scale*11)}px Arial`;ctx.textAlign='center';ctx.fillText('CHECKPOINT',x,y-r*1.35);ctx.restore();
-}
-function drawEagle(x,y,s,roll,color,playerBird=false){
- ctx.save();ctx.translate(x,y);ctx.rotate(roll);ctx.scale(s,s);
- // tail
- polygon([[-4,4],[-17,18],[0,13],[17,18],[4,4]],'#765b40');
- // wings with feathered silhouette
- let wing=ctx.createLinearGradient(-80,-20,80,30);wing.addColorStop(0,'#493b31');wing.addColorStop(.5,color||'#92714d');wing.addColorStop(1,'#302c2b');
- polygon([[-5,-2],[-27,-9],[-57,-25],[-92,-39],[-82,-20],[-105,-25],[-88,-5],[-108,-7],[-83,9],[-96,15],[-64,17],[-35,12],[-7,8]],wing);
- ctx.save();ctx.scale(-1,1);polygon([[-5,-2],[-27,-9],[-57,-25],[-92,-39],[-82,-20],[-105,-25],[-88,-5],[-108,-7],[-83,9],[-96,15],[-64,17],[-35,12],[-7,8]],wing);ctx.restore();
- if(quality!=='low'){ctx.strokeStyle='#d1b18a88';ctx.lineWidth=.8;for(let side of [-1,1])for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(side*(24+i*7),-8-i*.8);ctx.lineTo(side*(46+i*8),-19+i*2);ctx.stroke()}}
- // body, head, beak
- ctx.fillStyle='#6b4c34';ctx.beginPath();ctx.ellipse(0,1,12,23,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#b9a17b';ctx.beginPath();ctx.arc(0,-19,9,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#e6bd49';polygon([[-4,-17],[0,-7],[5,-17]],'#e3b53e');
- ctx.fillStyle='#101820';ctx.beginPath();ctx.arc(3,-21,1.5,0,Math.PI*2);ctx.fill();
- ctx.restore();
-}
-function drawFirstPerson(){
- // partial wing silhouettes at screen edges
- ctx.save();let grad=ctx.createLinearGradient(0,H*.65,0,H);grad.addColorStop(0,'#927454');grad.addColorStop(1,'#342a24');
- polygon([[0,H*.72],[W*.13,H*.68],[W*.31,H*.73],[W*.46,H*.84],[W*.27,H*.82],[W*.1,H*.9],[0,H*.88]],grad);
- ctx.save();ctx.translate(W,0);ctx.scale(-1,1);polygon([[0,H*.72],[W*.13,H*.68],[W*.31,H*.73],[W*.46,H*.84],[W*.27,H*.82],[W*.1,H*.9],[0,H*.88]],grad);ctx.restore();ctx.restore();
-}
-function render(t){
- drawSky(t);drawClouds(t);drawMountains(t);
- // distant valley river
- ctx.save();ctx.globalAlpha=.25;ctx.fillStyle='#c5e1df';ctx.beginPath();ctx.moveTo(W*.42,H);ctx.quadraticCurveTo(W*.47,H*.72,W*.52,H*.64);ctx.quadraticCurveTo(W*.49,H*.79,W*.62,H);ctx.fill();ctx.restore();
- gates.forEach(drawGate);
- // rival eagles
- bots.forEach((b,i)=>{let x=W/2+(b.x-player.x)*W*.32+Math.sin(t*.6+i)*W*.025,y=H*.48+(b.y-player.y)*H*.3+Math.cos(t*.8+i)*12;drawEagle(x,y,.48,b.x*.3,b.color)});
- if(camera==='chase')drawEagle(W/2,H*.73,1.25,player.roll,'#9b7952',true);else drawFirstPerson();
- // wind streaks and particle motes
- if(quality!=='low'&&state==='race'){ctx.save();ctx.strokeStyle='#e5f8ff66';ctx.lineWidth=1;for(let i=0;i<12;i++){let x=(i*97+t*player.v*2)%W,y=(i*71+t*player.v*1.5)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-12-player.v*.25,y+4);ctx.stroke()}ctx.restore()}
- particles.forEach(p=>{ctx.fillStyle='#f6fbff77';ctx.beginPath();ctx.arc(W/2+p.x*W*.3,H*.5+p.y*H*.3,1.5*p.life,0,Math.PI*2);ctx.fill()});
- // speed vignette
- if(player.v>62&&state==='race'){let vg=ctx.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,H*.8);vg.addColorStop(.5,'#00111c00');vg.addColorStop(1,'#00111c66');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
- // minimal energy bar
- ctx.fillStyle='#061a2a99';ctx.fillRect(W/2-65,H-24,130,5);ctx.fillStyle='#7ce8e9';ctx.fillRect(W/2-65,H-24,130*player.energy/100,5);
-}
-function loop(ts){let dt=Math.min(.035,(ts-last)/1000||0);last=ts;if(state==='race')update(dt);render(ts/1000);requestAnimationFrame(loop)}
-initWorld();requestAnimationFrame(loop);
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
-})();
-</script>
-</body>
-</html>
+<div id="pause-menu" class="overlay hidden"><div class="panel"><h1>FLIGHT <span>PAUSED</span></h1><button id="resume" class="primary">RESUME</button><button id="restart">RESTART RACE</button><button id="main-menu">MAIN MENU</button></div></div>
+<div id="finish-menu" class="overlay hidden"><div class="panel"><h1>RACE <span>COMPLETE</span></h1><p id="finish-result"></p><button id="race-again" class="primary">RACE AGAIN</button><button id="finish-home">MAIN MENU</button></div></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>

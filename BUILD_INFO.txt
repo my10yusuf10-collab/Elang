@@ -1,0 +1,5 @@
+ELAGLE RUSH V2.0 — EXPANDED ASSET BUILD
+This package contains original generated PBR textures, sky panorama, sprites, and WAV audio.
+No dummy padding files are used.
+Three.js is loaded from CDN; internet connection is required.
+Target milestone: approximately 8 MB compressed package.
